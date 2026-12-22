@@ -28,7 +28,7 @@
     <section class="viewer-shell" aria-label="Interactive 3D holiday card">
       <model-viewer
         id="card-viewer"
-        src="card.glb"
+        src="card.glb?v=20261222-2"
         alt="A textured holiday card with a metallic detail"
         camera-controls
         touch-action="pan-y"
@@ -47,7 +47,7 @@
 
     <div class="controls">
       <button id="toggle-card" class="primary" type="button" aria-pressed="false">Open the card</button>
-      <a class="secondary" rel="ar" href="Holiday_Card_2K.usdz">View in AR on iPhone or iPad</a>
+      <a class="secondary" rel="ar" href="Holiday_Card_2K.usdz?v=20261222-2">View in AR on iPhone or iPad</a>
     </div>
     <p id="hint" class="hint">Drag to turn · Pinch or scroll to zoom</p>
   </main>
@@ -80,7 +80,7 @@
     });
     toggle.addEventListener('click', () => {
       isOpen = !isOpen;
-      viewer.src = isOpen ? 'card-open.glb' : 'card.glb';
+      viewer.src = isOpen ? 'card-open.glb?v=20261222-2' : 'card.glb?v=20261222-2';
       viewer.alt = isOpen
         ? 'An open holiday card with a warm message inside'
         : 'A textured holiday card with a metallic detail';

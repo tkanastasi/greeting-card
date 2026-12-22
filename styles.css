@@ -17,13 +17,13 @@ body {
 .page {
   width: min(100%, 760px);
   text-align: center;
-  padding: clamp(24px, 6vw, 52px);
+  padding: clamp(22px, 4vw, 36px);
   border: 1px solid #3a3b3f;
   border-radius: 26px;
   background: linear-gradient(155deg, #1c1d20, #151619 72%);
   box-shadow: 0 26px 90px #0009, inset 0 1px #ffffff0b;
 }
-.lights-wrap { position: relative; margin: 0 auto 24px; padding-top: 7px; }
+.lights-wrap { position: relative; margin: 0 auto 18px; padding-top: 4px; }
 .garland {
   --wire: #737478;
   --a: #f3f3f0;
@@ -100,16 +100,16 @@ h1 {
   font-weight: 400;
   letter-spacing: -.035em;
 }
-.intro { max-width: 480px; margin: 15px auto 24px; color: #bcbcc0; line-height: 1.65; }
+.intro { max-width: 480px; margin: 11px auto 18px; color: #bcbcc0; line-height: 1.55; }
 .viewer-shell {
   overflow: hidden;
   border: 1px solid #3a3b40;
   border-radius: 18px;
   background: radial-gradient(ellipse at 50% 48%, #303136, #1a1b1f 75%);
 }
-model-viewer { display: block; width: 100%; height: min(60vh, 500px); min-height: 340px; --poster-color: transparent; }
+model-viewer { display: block; width: 100%; height: min(43vh, 360px); min-height: 250px; --poster-color: transparent; }
 .loading { display: grid; height: 100%; place-items: center; color: #c4c4c8; }
-.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 22px; }
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; margin-top: 16px; }
 .primary, .secondary {
   min-height: 46px;
   display: inline-flex;
@@ -133,7 +133,7 @@ model-viewer { display: block; width: 100%; height: min(60vh, 500px); min-height
 @media (prefers-reduced-motion: reduce) { .bulb { animation: none; } * { scroll-behavior: auto !important; } }
 @media (max-width: 520px) {
   .page { padding: 26px 18px; border-radius: 20px; }
-  model-viewer { height: 54vh; min-height: 300px; }
+  model-viewer { height: 40vh; min-height: 235px; }
   .controls { flex-direction: column; }
   .primary, .secondary { width: 100%; }
 }
