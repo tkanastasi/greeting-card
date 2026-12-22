@@ -25,7 +25,7 @@ function primitive(pos, norm, uv, idx, mat) {
 }
 const w=.346, h=.5, z=.012;
 const front=primitive([-w,-h,z,w,-h,z,w,h,z,-w,h,z], [0,0,1,0,0,1,0,0,1,0,0,1], [0,1,1,1,1,0,0,0], [0,1,2,0,2,3], 0);
-const back=primitive([-w,-h,-z,-w,h,-z,w,h,-z,w,-h,-z], [0,0,-1,0,0,-1,0,0,-1,0,0,-1], [0,0,0,1,1,1,1,0], [0,1,2,0,2,3], 1);
+const back=primitive([-w,-h,-z,-w,h,-z,w,h,-z,w,-h,-z], [0,0,-1,0,0,-1,0,0,-1,0,0,-1], [0,1,0,0,1,0,1,1], [0,1,2,0,2,3], 1);
 // Narrow edge strips connect the front and back faces.
 const ep=[], en=[], eu=[], ei=[];
 const quads=[ [[-w,-h,z],[w,-h,z],[w,-h,-z],[-w,-h,-z],[0,-1,0]], [[w,-h,z],[w,h,z],[w,h,-z],[w,-h,-z],[1,0,0]], [[w,h,z],[-w,h,z],[-w,h,-z],[w,h,-z],[0,1,0]], [[-w,h,z],[-w,-h,z],[-w,-h,-z],[-w,h,-z],[-1,0,0]] ];

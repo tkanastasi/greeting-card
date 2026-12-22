@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111712">
+  <meta name="theme-color" content="#111113">
   <title>A Holiday Wish</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
@@ -12,33 +12,29 @@
   <main class="page">
     <section class="lights-wrap" aria-label="Decorative holiday lights">
       <div id="garland" class="garland garland--classic" aria-hidden="true">
-        <span class="wire"></span>
+        <svg class="wire" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 2 34 C 160 -12 440 -12 598 34"></path>
+        </svg>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
         <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
       </div>
-      <div class="light-controls" aria-label="Garland controls">
-        <button id="lights-toggle" class="light-control" type="button" aria-pressed="true">Lights on</button>
-        <button id="lights-mode" class="light-control" type="button">Mode: Classic</button>
-      </div>
+      <span class="light-control">Mode: Classic</span>
     </section>
-    <h1>A holiday wish</h1>
     <p class="intro">Turn the card around, then open it to read the message inside.</p>
 
     <section class="viewer-shell" aria-label="Interactive 3D holiday card">
       <model-viewer
         id="card-viewer"
-        src="card.glb?v=20261222-2"
+        src="card.glb?v=20261222-4"
         alt="A textured holiday card with a metallic detail"
         camera-controls
+        environment-image="neutral"
         touch-action="pan-y"
         interaction-prompt="auto"
         camera-orbit="0deg 75deg auto"
         min-camera-orbit="auto 10deg 2.5m"
         max-camera-orbit="auto 170deg 8m"
-        auto-rotate
-        auto-rotate-delay="1400"
-        rotation-per-second="10deg"
         shadow-intensity="0.8"
         exposure="1.1">
         <div class="loading" slot="poster">Preparing your card…</div>
@@ -47,7 +43,7 @@
 
     <div class="controls">
       <button id="toggle-card" class="primary" type="button" aria-pressed="false">Open the card</button>
-      <a class="secondary" rel="ar" href="Holiday_Card_2K.usdz?v=20261222-2">View in AR on iPhone or iPad</a>
+      <a class="secondary" rel="ar" href="Holiday_Card_2K.usdz?v=20261222-4">View in AR on iPhone or iPad</a>
     </div>
     <p id="hint" class="hint">Drag to turn · Pinch or scroll to zoom</p>
   </main>
@@ -55,32 +51,10 @@
     const viewer = document.querySelector('#card-viewer');
     const toggle = document.querySelector('#toggle-card');
     const hint = document.querySelector('#hint');
-    const garland = document.querySelector('#garland');
-    const lightsToggle = document.querySelector('#lights-toggle');
-    const lightsMode = document.querySelector('#lights-mode');
-    const modes = [
-      { className: 'garland--classic', label: 'Classic' },
-      { className: 'garland--warm', label: 'Warm' },
-      { className: 'garland--frost', label: 'Frost' }
-    ];
-    let modeIndex = 0;
-    let lightsOn = true;
     let isOpen = false;
-    lightsToggle.addEventListener('click', () => {
-      lightsOn = !lightsOn;
-      garland.classList.toggle('is-off', !lightsOn);
-      lightsToggle.textContent = lightsOn ? 'Lights on' : 'Lights off';
-      lightsToggle.setAttribute('aria-pressed', String(lightsOn));
-    });
-    lightsMode.addEventListener('click', () => {
-      garland.classList.remove(...modes.map((mode) => mode.className));
-      modeIndex = (modeIndex + 1) % modes.length;
-      garland.classList.add(modes[modeIndex].className);
-      lightsMode.textContent = `Mode: ${modes[modeIndex].label}`;
-    });
     toggle.addEventListener('click', () => {
       isOpen = !isOpen;
-      viewer.src = isOpen ? 'card-open.glb?v=20261222-2' : 'card.glb?v=20261222-2';
+      viewer.src = isOpen ? 'card-open.glb?v=20261222-4' : 'card.glb?v=20261222-4';
       viewer.alt = isOpen
         ? 'An open holiday card with a warm message inside'
         : 'A textured holiday card with a metallic detail';
