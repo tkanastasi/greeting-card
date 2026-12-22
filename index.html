@@ -10,7 +10,18 @@
 </head>
 <body>
   <main class="page">
-    <p class="eyebrow">A small holiday keepsake</p>
+    <section class="lights-wrap" aria-label="Decorative holiday lights">
+      <div id="garland" class="garland garland--classic" aria-hidden="true">
+        <span class="wire"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+      </div>
+      <div class="light-controls" aria-label="Garland controls">
+        <button id="lights-toggle" class="light-control" type="button" aria-pressed="true">Lights on</button>
+        <button id="lights-mode" class="light-control" type="button">Mode: Classic</button>
+      </div>
+    </section>
     <h1>A holiday wish</h1>
     <p class="intro">Turn the card around, then open it to read the message inside.</p>
 
@@ -44,7 +55,29 @@
     const viewer = document.querySelector('#card-viewer');
     const toggle = document.querySelector('#toggle-card');
     const hint = document.querySelector('#hint');
+    const garland = document.querySelector('#garland');
+    const lightsToggle = document.querySelector('#lights-toggle');
+    const lightsMode = document.querySelector('#lights-mode');
+    const modes = [
+      { className: 'garland--classic', label: 'Classic' },
+      { className: 'garland--warm', label: 'Warm' },
+      { className: 'garland--frost', label: 'Frost' }
+    ];
+    let modeIndex = 0;
+    let lightsOn = true;
     let isOpen = false;
+    lightsToggle.addEventListener('click', () => {
+      lightsOn = !lightsOn;
+      garland.classList.toggle('is-off', !lightsOn);
+      lightsToggle.textContent = lightsOn ? 'Lights on' : 'Lights off';
+      lightsToggle.setAttribute('aria-pressed', String(lightsOn));
+    });
+    lightsMode.addEventListener('click', () => {
+      garland.classList.remove(...modes.map((mode) => mode.className));
+      modeIndex = (modeIndex + 1) % modes.length;
+      garland.classList.add(modes[modeIndex].className);
+      lightsMode.textContent = `Mode: ${modes[modeIndex].label}`;
+    });
     toggle.addEventListener('click', () => {
       isOpen = !isOpen;
       viewer.src = isOpen ? 'card-open.glb' : 'card.glb';
