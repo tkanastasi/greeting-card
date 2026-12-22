@@ -42,7 +42,7 @@ function addAccessor(view, componentType, count, type, extra = {}) {
   return index;
 }
 
-const halfWidth = 0.346;
+const halfWidth = 0.692;
 const halfHeight = 0.5;
 const foldDepth = 0.06;
 const lift = 0.0015;

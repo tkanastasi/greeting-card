@@ -30,7 +30,7 @@ body {
   --b: #d8d8d8;
   --c: #a9aaad;
   position: relative;
-  height: 66px;
+  height: 76px;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -43,7 +43,7 @@ body {
   left: 0;
   right: 0;
   width: 100%;
-  height: 40px;
+  height: 64px;
   overflow: visible;
   pointer-events: none;
 }
@@ -73,33 +73,20 @@ body {
 .bulb:nth-child(2n) { animation-delay: -.35s; }
 .bulb:nth-child(3n) { animation-delay: -.8s; }
 .bulb:nth-child(4n) { animation-delay: -1.15s; }
-.bulb:nth-child(2) { margin-top: 32px; }
-.bulb:nth-child(3) { margin-top: 25px; }
-.bulb:nth-child(4) { margin-top: 17px; }
-.bulb:nth-child(5) { margin-top: 9px; }
-.bulb:nth-child(6) { margin-top: 3px; }
-.bulb:nth-child(7) { margin-top: 0; }
-.bulb:nth-child(8) { margin-top: 3px; }
-.bulb:nth-child(9) { margin-top: 9px; }
-.bulb:nth-child(10) { margin-top: 17px; }
-.bulb:nth-child(11) { margin-top: 25px; }
-.bulb:nth-child(12) { margin-top: 32px; }
+.bulb:nth-child(2) { margin-top: 13px; }
+.bulb:nth-child(3) { margin-top: 24px; }
+.bulb:nth-child(4) { margin-top: 36px; }
+.bulb:nth-child(5) { margin-top: 45px; }
+.bulb:nth-child(6) { margin-top: 50px; }
+.bulb:nth-child(7) { margin-top: 52px; }
+.bulb:nth-child(8) { margin-top: 50px; }
+.bulb:nth-child(9) { margin-top: 45px; }
+.bulb:nth-child(10) { margin-top: 36px; }
+.bulb:nth-child(11) { margin-top: 24px; }
+.bulb:nth-child(12) { margin-top: 13px; }
 .garland--classic .bulb:nth-child(3n + 2) { --bulb: #fff1d0; --glow: #ffe0a4b8; }
 .garland--classic .bulb:nth-child(3n) { --bulb: #d8d8dd; --glow: #dedeeeb8; }
 .garland--classic .bulb:nth-child(3n + 1) { --bulb: #ef8d83; --glow: #f18b82ad; }
-.light-control {
-  display: inline-block;
-  position: relative;
-  z-index: 1;
-  border: 1px solid #45464b;
-  border-radius: 999px;
-  padding: 6px 11px;
-  color: #c9c9cc;
-  background: #222327;
-  font: inherit;
-  font-size: .72rem;
-}
-.intro { max-width: 620px; margin: 0 auto 18px; color: #bcbcc0; line-height: 1.55; }
 .viewer-shell {
   overflow: hidden;
   border: 1px solid #3a3b40;
