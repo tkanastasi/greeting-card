@@ -21,7 +21,7 @@ function primitive(pos, norm, uv, idx, mat) {
   const p=add(floats(pos),34962), n=add(floats(norm),34962), t=add(floats(uv),34962), ix=add(indices(idx),34963);
   return { attributes: { POSITION: p, NORMAL: n, TEXCOORD_0: t }, indices: ix, material: mat };
 }
-const w=.72, h=1, z=.012;
+const w=.568, h=.5, z=.012;
 const front=primitive([-w,-h,z,w,-h,z,w,h,z,-w,h,z], [0,0,1,0,0,1,0,0,1,0,0,1], [0,1,1,1,1,0,0,0], [0,1,2,0,2,3], 0);
 const back=primitive([-w,-h,-z,-w,h,-z,w,h,-z,w,-h,-z], [0,0,-1,0,0,-1,0,0,-1,0,0,-1], [0,0,0,1,1,1,1,0], [0,1,2,0,2,3], 1);
 // Narrow edge strips connect the front and back faces.

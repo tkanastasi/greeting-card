@@ -1,37 +1,62 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3ed">
-  <title>Праздничная открытка</title>
+  <meta name="theme-color" content="#111712">
+  <title>A Holiday Wish</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
 </head>
 <body>
-  <main class="card">
-    <p class="eyebrow">Для тебя</p>
-    <h1>С праздником!</h1>
-    <p class="intro">Поверни открытку: зажми её пальцем или мышью и потяни.</p>
-    <model-viewer
-      src="card.glb"
-      alt="Интерактивная трёхмерная праздничная открытка с котом"
-      camera-controls
-      touch-action="pan-y"
-      interaction-prompt="auto"
-      camera-orbit="0deg 75deg 4.5m"
-      min-camera-orbit="auto 10deg 3m"
-      max-camera-orbit="auto 170deg 8m"
-      auto-rotate
-      auto-rotate-delay="1200"
-      rotation-per-second="12deg"
-      shadow-intensity="0.7"
-      exposure="1.1">
-      <div class="loading" slot="poster">Загружаем открытку…</div>
-    </model-viewer>
-    <p class="note">Вращай открытку пальцем или мышью. Колёсико мыши и жест двумя пальцами меняют масштаб.</p>
-    <a class="download" rel="ar" href="Holiday_Card_2K.usdz">Открыть в AR на iPhone или iPad</a>
+  <main class="page">
+    <p class="eyebrow">A small holiday keepsake</p>
+    <h1>A holiday wish</h1>
+    <p class="intro">Turn the card around, then open it to read the message inside.</p>
+
+    <section class="viewer-shell" aria-label="Interactive 3D holiday card">
+      <model-viewer
+        id="card-viewer"
+        src="card.glb"
+        alt="A textured holiday card with a metallic detail"
+        camera-controls
+        touch-action="pan-y"
+        interaction-prompt="auto"
+        camera-orbit="0deg 75deg auto"
+        min-camera-orbit="auto 10deg 2.5m"
+        max-camera-orbit="auto 170deg 8m"
+        auto-rotate
+        auto-rotate-delay="1400"
+        rotation-per-second="10deg"
+        shadow-intensity="0.8"
+        exposure="1.1">
+        <div class="loading" slot="poster">Preparing your card…</div>
+      </model-viewer>
+    </section>
+
+    <div class="controls">
+      <button id="toggle-card" class="primary" type="button" aria-pressed="false">Open the card</button>
+      <a class="secondary" rel="ar" href="Holiday_Card_2K.usdz">View in AR on iPhone or iPad</a>
+    </div>
+    <p id="hint" class="hint">Drag to turn · Pinch or scroll to zoom</p>
   </main>
+  <script>
+    const viewer = document.querySelector('#card-viewer');
+    const toggle = document.querySelector('#toggle-card');
+    const hint = document.querySelector('#hint');
+    let isOpen = false;
+    toggle.addEventListener('click', () => {
+      isOpen = !isOpen;
+      viewer.src = isOpen ? 'card-open.glb' : 'card.glb';
+      viewer.alt = isOpen
+        ? 'An open holiday card with a warm message inside'
+        : 'A textured holiday card with a metallic detail';
+      toggle.textContent = isOpen ? 'Close the card' : 'Open the card';
+      toggle.setAttribute('aria-pressed', String(isOpen));
+      hint.textContent = isOpen
+        ? 'Drag to explore the open card · Tap Close the card to fold it'
+        : 'Drag to turn · Pinch or scroll to zoom';
+    });
+  </script>
 </body>
 </html>
-
