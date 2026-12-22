@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ed">
+  <title>Праздничная открытка</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+</head>
+<body>
+  <main class="card">
+    <p class="eyebrow">Для тебя</p>
+    <h1>С праздником!</h1>
+    <p class="intro">Поверни открытку: зажми её пальцем или мышью и потяни.</p>
+    <model-viewer
+      src="card.glb"
+      alt="Интерактивная трёхмерная праздничная открытка с котом"
+      camera-controls
+      touch-action="pan-y"
+      interaction-prompt="auto"
+      camera-orbit="0deg 75deg 4.5m"
+      min-camera-orbit="auto 10deg 3m"
+      max-camera-orbit="auto 170deg 8m"
+      auto-rotate
+      auto-rotate-delay="1200"
+      rotation-per-second="12deg"
+      shadow-intensity="0.7"
+      exposure="1.1">
+      <div class="loading" slot="poster">Загружаем открытку…</div>
+    </model-viewer>
+    <p class="note">Вращай открытку пальцем или мышью. Колёсико мыши и жест двумя пальцами меняют масштаб.</p>
+    <a class="download" rel="ar" href="Holiday_Card_2K.usdz">Открыть в AR на iPhone или iPad</a>
+  </main>
+</body>
+</html>
+
