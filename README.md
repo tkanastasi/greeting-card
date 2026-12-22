@@ -23,8 +23,9 @@ Open `index.html` in a browser. The 3D viewer loads from Google CDN, so the brow
 
 ## Files
 
-- `card.glb` — browser-friendly 3D card used by the interactive viewer.
+- `card.glb` — browser-friendly 3D card used by the interactive viewer, including the metallic and roughness maps from the supplied USDZ.
 - `Holiday_Card_2K.usdz` — original card file, linked for AR Quick Look on iPhone and iPad.
-- `card-front.png` and `generate-glb.mjs` — source image and script used to build the web model.
+- `card-front.png` and `card-metallic-roughness.png` — cropped color image and packed material map used by the web model.
+- `generate-glb.mjs` — script used to build `card.glb` from those images.
 
 The web model recreates the card as a textured card with thickness and a plain reverse side. It does not preserve the original USDZ geometry. The interactive viewer library is loaded from Google CDN.
