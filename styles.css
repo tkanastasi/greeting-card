@@ -64,9 +64,9 @@ body {
   content: "";
   position: absolute;
   left: 4px;
-  top: -5px;
+  top: -8px;
   width: 4px;
-  height: 5px;
+  height: 9px;
   border-radius: 2px 2px 0 0;
   background: #9b9ca0;
 }

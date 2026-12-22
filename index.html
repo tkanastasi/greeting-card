@@ -43,12 +43,10 @@
       <button id="toggle-card" class="primary" type="button" aria-pressed="false">Open the card</button>
       <a class="secondary" rel="ar" href="Holiday_Card_2K.usdz?v=20261222-6">View in AR on iPhone or iPad</a>
     </div>
-    <p id="hint" class="hint">Drag to turn · Pinch or scroll to zoom</p>
   </main>
   <script>
     const viewer = document.querySelector('#card-viewer');
     const toggle = document.querySelector('#toggle-card');
-    const hint = document.querySelector('#hint');
     let isOpen = false;
     toggle.addEventListener('click', () => {
       isOpen = !isOpen;
@@ -59,9 +57,6 @@
         : 'A textured holiday card with a metallic detail';
       toggle.textContent = isOpen ? 'Close the card' : 'Open the card';
       toggle.setAttribute('aria-pressed', String(isOpen));
-      hint.textContent = isOpen
-        ? 'Drag to explore the open card · Tap Close the card to fold it'
-        : 'Drag to turn · Pinch or scroll to zoom';
     });
   </script>
 </body>
